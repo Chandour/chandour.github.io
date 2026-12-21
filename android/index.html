@@ -41,6 +41,7 @@
   }
   input[type=email]:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,64,109,.15); }
   .consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 18px; font-size: 14.5px; color: var(--soft); line-height: 1.4; }
+  .consent.tester { margin-top: -6px; }
   .consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--blue); flex: none; }
   button, .store {
     display: block; width: 100%; text-align: center; text-decoration: none; font: inherit; font-weight: 700; font-size: 17px;
@@ -88,6 +89,10 @@
         <input id="consent" type="checkbox" required>
         <span>Email me once when Noorana is on Android. Nothing else, and I can ask to be removed at any time.</span>
       </label>
+      <label class="consent tester">
+        <input id="tester" type="checkbox">
+        <span><b>I'd like to test it early</b> (optional). Email me an invitation to try the Android app before it's public. The email above must be a Google (Gmail) account.</span>
+      </label>
       <button id="submit" type="submit">Tell me when it's ready</button>
       <div id="msg" class="msg" role="status" aria-live="polite"></div>
     </form>
@@ -131,6 +136,7 @@
   const form = document.getElementById("form");
   const email = document.getElementById("email");
   const consent = document.getElementById("consent");
+  const tester = document.getElementById("tester");
   const button = document.getElementById("submit");
   const msg = document.getElementById("msg");
   const show = (text, ok) => { msg.textContent = text; msg.className = "msg " + (ok ? "ok" : "err"); };
@@ -146,12 +152,16 @@
       await setDoc(doc(db, "android_waitlist", value), {
         email: value,
         consent: true,
+        tester: tester.checked,
         source: new URLSearchParams(location.search).get("src") || "web",
         lang: (navigator.language || "").slice(0, 12),
         createdAt: serverTimestamp(),
       });
+      const wantsTest = tester.checked;
       form.reset();
-      show("You're on the list. We'll email you once, when Noorana is on Android. JazakAllahu khayran!", true);
+      show(wantsTest
+        ? "You're on the list, and we'll invite you to test the Android app early. JazakAllahu khayran!"
+        : "You're on the list. We'll email you once, when Noorana is on Android. JazakAllahu khayran!", true);
     } catch (err) {
       // A second sign-up with the same email is refused by the rules: treat it as done.
       if (err && err.code === "permission-denied") show("You're already on the list, or this email can't be added. JazakAllahu khayran!", true);
