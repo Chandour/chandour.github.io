@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Noorana is coming to Android</title>
+<meta name="description" content="Noorana, the new version of the Quran app, is coming to Android. Join the list to be told first.">
+<link rel="icon" href="icon.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Source+Sans+3:wght@400;600;700&family=Source+Serif+4:opsz,wght@8..60,600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --nav: #0F2036; --nav2: #1C3656; --gold: #E0B65A; --bg: #EEF2F7;
+    --ink: #17222F; --soft: #52606F; --line: #D8E0E9; --blue: #17406D;
+    --good: #0B6E4F; --bad: #A12A2A;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; min-height: 100vh; font-family: 'Source Sans 3', system-ui, sans-serif; color: var(--ink);
+    background: radial-gradient(1200px 600px at 50% -10%, var(--nav2), var(--nav) 60%);
+    display: flex; align-items: center; justify-content: center; padding: 24px 16px;
+  }
+  .card {
+    width: 100%; max-width: 440px; background: #fff; border-radius: 18px; overflow: hidden;
+    box-shadow: 0 20px 50px rgba(0,0,0,.35);
+  }
+  .head { background: var(--nav); color: #fff; padding: 26px 26px 22px; border-left: 5px solid var(--gold); }
+  .brand { display: flex; align-items: center; gap: 12px; }
+  .brand img { width: 52px; height: 52px; border-radius: 12px; }
+  .kicker { color: var(--gold); font-weight: 600; font-size: 14px; letter-spacing: .3px; }
+  h1 { font-family: 'Source Serif 4', Georgia, serif; font-size: 27px; line-height: 1.2; margin: 14px 0 6px; }
+  .sub { color: #DBE4EE; font-size: 16px; line-height: 1.45; margin: 0; }
+  .body { padding: 22px 26px 26px; }
+  ul.points { list-style: none; padding: 0; margin: 0 0 18px; }
+  ul.points li { padding: 6px 0 6px 28px; position: relative; font-size: 15.5px; line-height: 1.4; }
+  ul.points li::before { content: "✓"; position: absolute; left: 4px; color: var(--good); font-weight: 700; }
+  label.field { display: block; font-weight: 600; font-size: 15px; margin-bottom: 6px; }
+  input[type=email] {
+    width: 100%; font: inherit; font-size: 17px; padding: 13px 14px; border: 1px solid var(--line);
+    border-radius: 10px; outline: none;
+  }
+  input[type=email]:focus { border-color: var(--blue); box-shadow: 0 0 0 3px rgba(23,64,109,.15); }
+  .consent { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0 18px; font-size: 14.5px; color: var(--soft); line-height: 1.4; }
+  .consent input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--blue); flex: none; }
+  button, .store {
+    display: block; width: 100%; text-align: center; text-decoration: none; font: inherit; font-weight: 700; font-size: 17px;
+    padding: 14px; border: 0; border-radius: 12px; cursor: pointer; background: var(--gold); color: var(--nav);
+  }
+  button:disabled { opacity: .6; cursor: default; }
+  .msg { margin-top: 14px; font-size: 15px; line-height: 1.4; padding: 12px 14px; border-radius: 10px; display: none; }
+  .msg.ok { display: block; background: #E7F4EE; color: var(--good); }
+  .msg.err { display: block; background: #FBEAEA; color: var(--bad); }
+  .apple { display: none; }
+  .apple p { font-size: 15.5px; line-height: 1.45; margin: 0 0 16px; }
+  .switch { margin-top: 14px; text-align: center; font-size: 14px; }
+  .switch a { color: var(--blue); }
+  .foot { padding: 0 26px 20px; font-size: 13px; color: var(--soft); text-align: center; line-height: 1.5; }
+  .foot a { color: var(--blue); }
+  body.is-apple .android { display: none; }
+  body.is-apple .apple { display: block; }
+</style>
+</head>
+<body>
+<main class="card">
+  <div class="head">
+    <div class="brand">
+      <img src="icon.png" alt="Noorana app icon">
+      <div class="kicker">Noorana · Quran, Athan &amp; Qibla</div>
+    </div>
+    <h1 class="android">Noorana is coming to Android</h1>
+    <h1 class="apple">Noorana is ready for you</h1>
+    <p class="sub">The new version of your Quran app, with a fresh look and new features. Free, with no ads.</p>
+  </div>
+
+  <div class="body">
+    <ul class="points">
+      <li>All 114 surahs, also offline, with more than 400 reciters</li>
+      <li>Quran Word by Word: the meaning of every word</li>
+      <li>Accurate prayer times, Qibla and Athan</li>
+      <li>Inner Compass, Duas, Hadiths and the 99 Names</li>
+    </ul>
+
+    <!-- Android and other devices: join the waitlist -->
+    <form class="android" id="form" novalidate>
+      <label class="field" for="email">Your email</label>
+      <input id="email" type="email" inputmode="email" autocomplete="email" placeholder="you@example.com" required>
+      <label class="consent">
+        <input id="consent" type="checkbox" required>
+        <span>Email me once when Noorana is on Android. Nothing else, and I can ask to be removed at any time.</span>
+      </label>
+      <button id="submit" type="submit">Tell me when it's ready</button>
+      <div id="msg" class="msg" role="status" aria-live="polite"></div>
+    </form>
+
+    <!-- iPhone, iPad and Mac: Noorana is already on the App Store -->
+    <div class="apple">
+      <p>Noorana is already on the App Store for iPhone, iPad and Mac.</p>
+      <a class="store" href="https://apps.apple.com/app/id6752307810">Get Noorana on the App Store</a>
+      <div class="switch"><a href="#" id="showAndroid">I'm on Android</a></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    Your email is used only to tell you when Noorana is on Android.
+    <a href="https://chandour.github.io/Quran-Athan-Support/">Privacy &amp; support</a>
+  </div>
+</main>
+
+<script type="module">
+  import { initializeApp } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+  import { getFirestore, doc, setDoc, serverTimestamp, connectFirestoreEmulator } from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+  // Show the App Store button on Apple devices (iPadOS reports itself as a Mac).
+  const ua = navigator.userAgent;
+  const isApple = /iPhone|iPad|iPod|Macintosh/.test(ua) && !/Android/.test(ua);
+  if (isApple && !new URLSearchParams(location.search).has("android")) document.body.classList.add("is-apple");
+  document.getElementById("showAndroid").addEventListener("click", (e) => {
+    e.preventDefault(); document.body.classList.remove("is-apple");
+  });
+
+  // Public web config of the Noorana Firebase project (not a secret).
+  const app = initializeApp({
+    apiKey: "AIzaSyCK1sRekP7Q_mH6BeEQKdedEHflkfe-_Vg",
+    appId: "1:931107693839:web:d3b71c2889c875c0b94a7a",
+    projectId: "quran-athan-912da",
+    authDomain: "quran-athan-912da.firebaseapp.com",
+  });
+  const db = getFirestore(app);
+  if (new URLSearchParams(location.search).has("emu")) connectFirestoreEmulator(db, "127.0.0.1", 8085);
+
+  const form = document.getElementById("form");
+  const email = document.getElementById("email");
+  const consent = document.getElementById("consent");
+  const button = document.getElementById("submit");
+  const msg = document.getElementById("msg");
+  const show = (text, ok) => { msg.textContent = text; msg.className = "msg " + (ok ? "ok" : "err"); };
+
+  form.addEventListener("submit", async (e) => {
+    e.preventDefault();
+    const value = email.value.trim().toLowerCase();
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(value) || value.length > 254) return show("Please enter a valid email address.", false);
+    if (!consent.checked) return show("Please tick the box so we may email you.", false);
+    button.disabled = true;
+    try {
+      // The email is the document ID, so each person is on the list once.
+      await setDoc(doc(db, "android_waitlist", value), {
+        email: value,
+        consent: true,
+        source: new URLSearchParams(location.search).get("src") || "web",
+        lang: (navigator.language || "").slice(0, 12),
+        createdAt: serverTimestamp(),
+      });
+      form.reset();
+      show("You're on the list. We'll email you once, when Noorana is on Android. JazakAllahu khayran!", true);
+    } catch (err) {
+      // A second sign-up with the same email is refused by the rules: treat it as done.
+      if (err && err.code === "permission-denied") show("You're already on the list, or this email can't be added. JazakAllahu khayran!", true);
+      else show("Something went wrong. Please check your connection and try again.", false);
+    } finally {
+      button.disabled = false;
+    }
+  });
+</script>
+</body>
+</html>
